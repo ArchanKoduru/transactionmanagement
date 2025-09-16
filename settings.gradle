@@ -1,0 +1,3 @@
+rootProject.name = 'maintransaction'
+include 'accounts-service', 'transfer-service'
+
