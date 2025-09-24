@@ -28,13 +28,13 @@ docker-compose up --build
 ```bash
 Accounts Service: http://localhost:8080/accounts
 
-Transfer Service: http://localhost:8081/transfer
+Transfer Service: http://localhost:8085/transfer
 
 Swagger UI:
 
 http://localhost:8080/swagger-ui.html
 
-http://localhost:8081/swagger-ui.html
+http://localhost:8085/swagger-ui.html
 
 ```
 
