@@ -1,54 +1,55 @@
 package com.example.accounts.controller;
 
+import com.example.accounts.dto.AccountRequestDTO;
+import com.example.accounts.dto.AccountResponseDTO;
 import com.example.accounts.model.Account;
+import com.example.accounts.dto.TransactionResponse;
 import com.example.accounts.service.AccountService;
 import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+
 @RestController
 @RequestMapping("/accounts")
+@RequiredArgsConstructor
 public class AccountController {
 
     private final AccountService service;
 
-    public AccountController(AccountService service) {
-        this.service = service;
-    }
-
     @PostMapping
-    public ResponseEntity<Account> createAccount(@Valid @RequestBody Account account) {
-        Account saved = service.createAccount(account);
-        return ResponseEntity.status(201).body(saved);
+    public ResponseEntity<AccountResponseDTO> createAccount(@Valid @RequestBody AccountRequestDTO dto) {
+        AccountResponseDTO savedDto = service.createAccount(dto);
+        return ResponseEntity.status(201).body(savedDto);
     }
 
-    // Get account by ID
     @GetMapping("/{id}")
-    public ResponseEntity<Account> getAccount(@PathVariable Long id) {
-        return service.getAccountById(id)
-                .map(ResponseEntity::ok)
-                .orElse(ResponseEntity.notFound().build());
+    public ResponseEntity<?> getAccount(@PathVariable Long id) {
+        return service.getAccountById(id);
     }
 
-    // Update account
     @PutMapping("/{id}")
-    public ResponseEntity<Account> updateAccount(@PathVariable Long id,
-                                                 @Valid @RequestBody Account accountDetails) {
-        return ResponseEntity.ok(service.updateAccount(id, accountDetails));
+    public ResponseEntity<?> updateAccount(@PathVariable Long id,
+                                           @Valid @RequestBody AccountRequestDTO dto) {
+        return service.updateAccount(id, dto);
     }
 
-    // Delete account
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deleteAccount(@PathVariable Long id) {
-        service.deleteAccount(id);
-        return ResponseEntity.noContent().build();
+    public ResponseEntity<?> deleteAccount(@PathVariable Long id) {
+        return service.deleteAccount(id);
     }
-
 
     @GetMapping
-    public ResponseEntity<List<Account>> getAccounts() {
-        return ResponseEntity.ok(service.getAccounts());
+    public ResponseEntity<?> getAccounts() {
+        return service.getAccounts();
+    };
+
+    @GetMapping("/{id}/transactions")
+    public ResponseEntity<List<TransactionResponse>> getTransactions(@PathVariable Long id) {
+        return ResponseEntity.ok(service.getTransactionHistory(id));
     }
+
 }

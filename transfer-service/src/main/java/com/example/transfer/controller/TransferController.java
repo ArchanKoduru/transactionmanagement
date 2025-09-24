@@ -1,29 +1,24 @@
 package com.example.transfer.controller;
 
-import com.example.transfer.model.TransferRequest;
+import com.example.transfer.dto.TransferRequest;
+import com.example.transfer.dto.TransferResponse;
 import com.example.transfer.service.TransferService;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/transfer")
+@RequiredArgsConstructor
 public class TransferController {
 
     private final TransferService transferService;
 
-    public TransferController(TransferService transferService) {
-        this.transferService = transferService;
-    }
-
     @PostMapping
-    public ResponseEntity<String> transfer(@RequestBody TransferRequest request) {
+    public ResponseEntity<String> transfer(@Valid @RequestBody TransferRequest request) {
         try {
-            System.out.println("Entered " +request);
-            transferService.transfer(
-                    request.getFromAccountId(),
-                    request.getToAccountId(),
-                    request.getAmount()
-            );
+            TransferResponse response = transferService.transfer(request);
             return ResponseEntity.ok("Transfer successful");
         } catch (Exception e) {
             return ResponseEntity.badRequest().body("Transfer failed: " + e.getMessage());

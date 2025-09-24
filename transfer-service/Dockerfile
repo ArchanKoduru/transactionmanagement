@@ -13,4 +13,5 @@ RUN chmod +x /app/wait-for-it.sh
 EXPOSE 8085
 
 # Wait for accounts-service and then start the app
+#ENTRYPOINT ["java", "-jar", "app.jar"]
 ENTRYPOINT ["./wait-for-it.sh", "accounts-service:8080", "--", "java", "-jar", "app.jar"]

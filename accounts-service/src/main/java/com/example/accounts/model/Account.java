@@ -1,18 +1,26 @@
 package com.example.accounts.model;
 
+import com.example.accounts.validation.ValidAccountType;
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
-import jakarta.validation.constraints.Email;
-import jakarta.validation.constraints.NotBlank;
-import jakarta.validation.constraints.Positive;
-import lombok.Getter;
-import lombok.Setter;
+import jakarta.validation.constraints.*;
+import lombok.*;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "accounts", uniqueConstraints = {
         @UniqueConstraint(columnNames = "email")
 })
+@Data
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
 public class Account {
 
     @Id
@@ -21,30 +29,29 @@ public class Account {
     @Schema(accessMode = Schema.AccessMode.READ_ONLY)
     private Long id;
 
-    @NotBlank(message = "Name cannot be blank")
-    @Column(nullable = false)
     private String name;
 
-    @Email(message = "Email should be valid")
-    @NotBlank(message = "Email cannot be blank")
-    @Column(nullable = false, unique = true)
     private String email;
 
-    @Positive(message = "Opening amount must be positive")
-    private double openingAmount;
+    @Column(name = "opening_amount")
+    private Double openingAmount;
 
-    // getters & setters
-    public Long getId() { return id; }
-    public void setId(Long id) { this.id = id; }
+    @OneToMany(mappedBy = "account", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.LAZY)
+    @JsonManagedReference
+    @Builder.Default
+    private List<Transaction> transactions = new ArrayList<>();
 
-    public String getEmail() { return email; }
-    public void setEmail(String email) { this.email = email; }
+    @Column(name = "account_type")
+    private String accountType;
 
-    public String getName() { return name; }
-    public void setName(String name) { this.name = name; }
+    @Column(name = "phone_number")
+    private String phoneNumber;
 
-    public Double getOpeningAmount() { return openingAmount; }
-    public void setOpeningAmount(Double openingAmount) { this.openingAmount = openingAmount; }
+    private LocalDate dob;
+
+    @Builder.Default
+    @Column(name = "created_at")
+    private LocalDateTime createdAt = LocalDateTime.now();
 
 }
 
