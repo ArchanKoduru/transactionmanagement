@@ -50,4 +50,10 @@ public class TransferService {
 
         return new TransferResponse("SUCCESS", "Transfer completed successfully");
     }
+
+
+    public Account getAccountByIdFromRest(Long accountId) {
+        return restTemplate.getForObject(accountServiceUrl + "/accounts/" + accountId, Account.class);
+    }
+
 }

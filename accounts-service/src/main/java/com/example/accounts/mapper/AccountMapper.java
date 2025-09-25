@@ -12,7 +12,9 @@ import java.util.List;
 @Mapper(componentModel = "spring")
 public interface AccountMapper {
 
-
+    @Mapping(target = "id", ignore = true)
+    @Mapping(target = "transactions", ignore = true)
+    @Mapping(target = "createdAt", ignore = true)
     Account toEntity(AccountRequestDTO dto);
 
     AccountResponseDTO toDto(Account entity);

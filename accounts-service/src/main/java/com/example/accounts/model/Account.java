@@ -41,8 +41,10 @@ public class Account {
     @Builder.Default
     private List<Transaction> transactions = new ArrayList<>();
 
+    @Enumerated(EnumType.STRING)
     @Column(name = "account_type")
-    private String accountType;
+    private AccountType accountType;
+
 
     @Column(name = "phone_number")
     private String phoneNumber;

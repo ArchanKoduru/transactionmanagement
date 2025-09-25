@@ -4,12 +4,23 @@ This project demonstrates a simple **microservices architecture** using Spring B
 
 ## Services
 
-- **accounts-service**  
-  Manages user accounts and balances (MySQL backend).
+### 1. Accounts Service
+- **Purpose:** Manage user accounts, balances, and transaction history.
+- **Endpoints:**
+    - `GET /accounts` → List all accounts
+    - `POST /accounts` → Create a new account
+    - `GET /accounts/{id}` → Get account by ID
+    - `GET /accounts/{id}/transactions` → Get transaction history for an account
 
-- **transfer-service**  
-  Handles money transfers between accounts (calls `accounts-service` via REST).
+- **Database:** MySQL (or H2 in-memory for tests)
 
+### 2. Transfer Service
+- **Purpose:** Handle money transfers between accounts.
+- **Endpoints:**
+    - `POST /transfer` → Transfer money between accounts
+    - Integrates with `accounts-service` via REST
+
+---
 ## How to Run
 
 ### 1. Build services
@@ -38,14 +49,36 @@ http://localhost:8085/swagger-ui.html
 
 ```
 
-###  4. Tech Stack
+
+## Getting Started
+
+### Prerequisites
+- Java 17
+- Spring Boot 3.2.x
+- Spring Data JPA / Hibernate
+- MySQL 8 / H2 (in-memory)
+- Docker & Docker Compose
+- Swagger / OpenAPI for API documentation
+- JUnit 5 & Mockito for testing
+
+---
+
+### Project Structure
 ```bash
-Java 17
+transactions/
+├── accounts-service/
+│   ├── src/main/java/com/example/accounts/
+│   ├── src/test/java/com/example/accounts/
+│   └── build.gradle
+├── transfer-service/
+│   ├── src/main/java/com/example/transfer/
+│   ├── src/test/java/com/example/transfer/
+│   └── build.gradle
+└── docker-compose.yml
 
-Spring Boot 3.2.x
+```
 
-MySQL 8
-
-Docker & Docker Compose
-
-Swagger (springdoc-openapi
+### API Endpoints
+- GET /accounts → list accounts
+- POST /accounts → create account
+- GET /accounts/{id}/transactions → transaction history

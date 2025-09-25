@@ -1,5 +1,6 @@
 package com.example.accounts.dto;
 
+import com.example.accounts.model.AccountType;
 import com.example.accounts.validation.ValidAccountType;
 import jakarta.validation.constraints.*;
 import lombok.AllArgsConstructor;
@@ -25,8 +26,8 @@ public class AccountRequestDTO {
     @Min(value = 0, message = "Opening amount must be >= 0")
     private Double openingAmount;
 
-    @ValidAccountType
-    private String accountType;
+    @NotNull(message = "Account type is required")
+    private AccountType accountType;
 
     @Pattern(regexp = "\\d{10}", message = "Phone number must be 10 digits")
     private String phoneNumber;
